@@ -120,13 +120,17 @@ void android_main(android_app* app) {
     while (true) {
         int events = 0;
         android_poll_source* source = nullptr;
-        const int timeoutMs = (state.hasFocus && state.initialized) ? 0 : -1;
+        const int timeoutMs = (state.hasFocus && state.initialized) ? 0 : 16;
         while (ALooper_pollOnce(timeoutMs, nullptr, &events, reinterpret_cast<void**>(&source)) >= 0) {
             if (source) source->process(app, source);
             if (app->destroyRequested != 0) {
                 termDisplay(&state);
                 return;
             }
+        }
+        if (app->destroyRequested != 0) {
+            termDisplay(&state);
+            return;
         }
         if (state.hasFocus && state.initialized) {
             drawFrame(&state);
@@ -135,3 +139,4 @@ void android_main(android_app* app) {
 }
 
 } // extern "C"
+
