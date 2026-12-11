@@ -19,6 +19,7 @@ find_library(AMIDI_LIB amidi REQUIRED)
 
 add_library(x1000 SHARED
     android_main.cpp
+    AudioEngine.cpp
 )
 
 target_include_directories(x1000 PRIVATE
