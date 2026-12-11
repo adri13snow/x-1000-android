@@ -12,7 +12,7 @@ find_library(GLES_LIB GLESv3)
 find_library(EGL_LIB EGL)
 find_library(AAUDIO_LIB aaudio)
 find_library(OPENSLES_LIB OpenSLES)
-find_library(AMIDI_LIB amidi)
+find_library(AMIDI_LIB amidi REQUIRED)
 
 add_library(x1000 SHARED
     android_main.cpp
