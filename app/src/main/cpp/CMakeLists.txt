@@ -27,7 +27,9 @@ target_compile_definitions(x1000 PRIVATE
 )
 
 target_link_libraries(x1000 PRIVATE
+    -Wl,--whole-archive
     game-activity::game-activity
+    -Wl,--no-whole-archive
     ${LOG_LIB}
     ${ANDROID_LIB}
     ${GLES_LIB}
